@@ -28,6 +28,19 @@ And change it to:
 
     this.languages.Add(new Language("sv", "Swedish", "svenska", true));
 
-The third argument `"svenska"` is the language in the language itself, this is how the language will be listed in the language drop-down at the top right-hand corner of the screen. The fourth argument `true` tells the website that this language is now UI-enabled.
+The third argument `"svenska"` is the language in the language itself, this is how the language will be listed in the language drop-down at the top right-hand corner of the screen. UI-enabled languages should be ordered alphabetically bu this name, so make sure to move this line of code up or down as appropriate.
+
+The fourth argument `true` tells the website that this language is now UI-enabled.
+
+## Adding a new language to the dictionary catalog
+
+To add a new language to the dictionary catalog (without necessarily UI-enabling it) so that curators can enter dictionaries for it, simply add a line of code like the Swedish one above. For example, to add Esperanto:
+
+    this.languages.Add(new Language("eo", "Eaperanto", "", false));
+
+In addition to this, you must also add the language to the XML editor that curators use to add and edit dictionaries. To do that, open the JavaScript file `\Website\furniture\DicEditor.js` and you will see a list of languages beginning at line 15. Add a new line like this:
+
+    {value: "eo", caption: "Esperanto"},
+
 
 
