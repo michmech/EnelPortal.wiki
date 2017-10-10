@@ -42,5 +42,7 @@ In addition to this, you must also add the language to the XML editor that curat
 
     {value: "eo", caption: "Esperanto"},
 
+## Contacting the developer
 
+The website was developed by me, [Michal Boleslav Měchura](http://www.lexiconista.com/), and you can contact me if you any questions not answered here: [valselob@gmail.com](mailto:valselob@gmail.com).
 
