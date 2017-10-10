@@ -16,3 +16,18 @@ The page `Default.aspx` typically connects to the portal's [SQL Server](https://
 
 When you've made changes you need to rebuild the project (one way to do that is to right-click *Website* in Solution Explorer on the right-hand side and then click *Build*). This will produce a new version of the file `\Website\bin\Website.dll` which you need to upload to the live website. Also, if you've made any changes to any files ending in `.aspx` or to any client-side web files (`.gif`, `.css`, `.js` and so on) then you must upload those to the live website as well.
 
+## Adding a new UI language
+
+Let's say you want to localize the website into Swedish. The [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) code for Esperanto is `sv`. So first you need to get someone to translate all the user-interface strings into Swedish, for example by taking this English file `\Website\loc\en.strings.txt`, translating each line (except the code at the beginning), naming it `sv.strings.txt` and putting it in the same folder (and eventually uploading it to the live website, too).
+
+Then you need to "UI-enable" the language in the long list of languages in `\Website\Data.cs` in the constructor method of the class `Metadata`. Find the line of code that corresponds to it:
+
+    this.languages.Add(new Language("sv", "Swedish", "", false));
+
+And change it to:
+
+    this.languages.Add(new Language("sv", "Swedish", "svenska", true));
+
+The third argument `"svenska"` is the language in the language itself, this is how the language will be listed in the language drop-down at the top right-hand corner of the screen. The fourth argument `true` tells the website that this language is now UI-enabled.
+
+
