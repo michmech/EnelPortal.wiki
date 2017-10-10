@@ -1,2 +1,18 @@
-Welcome to the European Dictionary Portal wiki! This wiki summarizes what you need know if you want to make changes to the source code hosted in this GitHub repository.
+Welcome to the [European Dictionary Portal](http://www.dictionaryportal.eu/) wiki. This page summarizes what you need know if you want to make changes to the source code hosted in this GitHub repository.
+
+## Opening up the source code
+
+You need [Microsoft Visual Studio](https://www.visualstudio.com/), version 2015 or newer. You can download and install the Community Edition which is free of charge. Then open the solution file `\Website|Website.sln`.
+
+## Understanding the source code
+
+When an HTTP request arrives at the website, the code in `\Website\Global.asax.cs` runs first. This where we decide where to redirect the request to. Most requests are redirected to the page `\Website\Default.aspx`. This page serves as the website's homepage and also as the 'Find a dictionary' page.
+
+Some requests are redirected to the page `\Website\About.aspx`. This page reads a Markdown file from the folder `\Website\markdown` and displays it as an "about" page.
+
+URLs on the website always contain a language code, for example the `en` in `http://www.dictionaryportal.eu/en/`. When they don't, the website makes an attempt to guess the user's preferred UI language and redirects to it. The language detection happens in `\Website\Data.cs` in the method `DetectUILang()`.
+
+The page `Default.aspx` typically connects to the portal's [SQL Server](https://www.microsoft.com/sqlserver) database and calls a stored procedure to retrieve some data from it. The connection string for the database is baked into `\Website\Data.cs` in the method `GetConnectionString()`.
+
+When you've made changes you need to rebuild the project (one way to do that is to right-click *Website* in Solution Explorer on the right-hand side and then click *Build*). This will produce a new version of the file `\Website\bin\Website.dll` which you need to upload to the live website. Also, if you've made any changes to any files ending in `.aspx` or to any client-side web files (`.gif`, `.css`, `.js` and so on) then you must upload those to the live website as well.
 
