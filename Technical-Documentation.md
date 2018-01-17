@@ -36,7 +36,7 @@ The fourth argument `true` tells the website that this language is now UI-enable
 
 To add a new language to the dictionary catalog (without necessarily UI-enabling it) so that curators can enter dictionaries for it, simply add a line of code like the Swedish one above. For example, to add Esperanto:
 
-    this.languages.Add(new Language("eo", "Eaperanto", "", false));
+    this.languages.Add(new Language("eo", "Esperanto", "", false));
 
 In addition to this, you must also add the language to the XML editor that curators use to add and edit dictionaries. To do that, open the JavaScript file `\Website\furniture\DicEditor.js` and you will see a list of languages beginning at line 15. Add a new line like this:
 
