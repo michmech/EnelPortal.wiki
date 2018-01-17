@@ -28,7 +28,7 @@ And change it to:
 
     this.languages.Add(new Language("sv", "Swedish", "svenska", true));
 
-The third argument `"svenska"` is the name of the language in the language itself, this is how the language will be listed in the language drop-down at the top right-hand corner of the screen. UI-enabled languages should be ordered alphabetically bu this name, so make sure to move this line of code up or down as appropriate.
+The third argument `"svenska"` is the name of the language in the language itself, this is how the language will be listed in the language drop-down at the top right-hand corner of the screen. UI-enabled languages should be ordered alphabetically by this name, so make sure to move this line of code up or down as appropriate.
 
 The fourth argument `true` tells the website that this language is now UI-enabled.
 
