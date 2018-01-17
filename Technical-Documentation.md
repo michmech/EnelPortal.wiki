@@ -2,7 +2,7 @@ Welcome to the [European Dictionary Portal](http://www.dictionaryportal.eu/) wik
 
 ## Opening up the source code
 
-You need [Microsoft Visual Studio](https://www.visualstudio.com/), version 2015 or newer. You can download and install the Community Edition which is free of charge. Then open the solution file `\Website|Website.sln`.
+You need [Microsoft Visual Studio](https://www.visualstudio.com/), version 2015 or newer. You can download and install the Community Edition which is free of charge. Then open the solution file `\Website\Website.sln`.
 
 ## Understanding the source code
 
